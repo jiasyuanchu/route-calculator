@@ -6,7 +6,7 @@ module.exports = {
   },
   weather: {
     apiKey: process.env.WEATHER_API_KEY,
-    baseUrl: process.env.WEATHER_BASE_URL || 'https://opendata.cwb.gov.tw/api',
+    baseUrl: process.env.WEATHER_BASE_URL || 'https://opendata.cwa.gov.tw/api',
     timeout: 5000
   }
 };

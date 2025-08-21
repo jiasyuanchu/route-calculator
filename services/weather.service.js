@@ -11,11 +11,15 @@ class WeatherService {
 
   async getCurrentWeather(lat, lng) {
     try {
+      console.log('Attempting to fetch weather data...');
+      const locationName = await this.getLocationName(lat, lng);
+      console.log(`Location: ${locationName}`);
+      
       const response = await this.client.get('/v1/rest/datastore/F-C0032-001', {
         params: {
           Authorization: config.weather.apiKey,
           format: 'JSON',
-          locationName: await this.getLocationName(lat, lng)
+          locationName: locationName
         }
       });
 
@@ -23,14 +27,18 @@ class WeatherService {
       const weatherElements = locationData.weatherElement;
       
       const temperature = weatherElements.find(el => el.elementName === 'MinT');
-      const weather = weatherElements.find(el => el.elementName === 'Wx');
+      const rainfall = weatherElements.find(el => el.elementName === 'PoP6h');
+      
+      const rainfallValue = parseFloat(rainfall.time[0].parameter.parameterName);
+      const condition = rainfallValue > 0 ? '雨' : '晴';
       
       return {
         temperature_c: parseFloat(temperature.time[0].parameter.parameterName),
-        condition: weather.time[0].parameter.parameterName
+        condition: condition
       };
     } catch (error) {
       console.error('Weather API Error:', error.response?.data || error.message);
+      console.log('Using fallback weather data');
       
       return {
         temperature_c: 25.0,

@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "MaaS Trip Planning API MVP",
+    "description": "Collection for testing MaaS trip planning API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Plan Trip - Taipei Main Station to Taipei 101",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0478,\n    \"lng\": 121.5170\n  },\n  \"end\": {\n    \"lat\": 25.0330,\n    \"lng\": 121.5654\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Plan Trip - Shilin Night Market to National Palace Museum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0881,\n    \"lng\": 121.5237\n  },\n  \"end\": {\n    \"lat\": 25.1013,\n    \"lng\": 121.5485\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Plan Trip - Invalid Request (Missing coordinates)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0478\n  },\n  \"end\": {\n    \"lng\": 121.5654\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
