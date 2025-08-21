@@ -63,6 +63,50 @@
       "response": []
     },
     {
+      "name": "Plan Trip - Group Travel (5 passengers)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0330,\n    \"lng\": 121.5654\n  },\n  \"end\": {\n    \"lat\": 25.0478,\n    \"lng\": 121.5170\n  },\n  \"passengers\": 5\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Plan Trip - Cycling Group (3 passengers)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0881,\n    \"lng\": 121.5237\n  },\n  \"end\": {\n    \"lat\": 25.1013,\n    \"lng\": 121.5485\n  },\n  \"passengers\": 3\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Plan Trip - Invalid Request (Missing coordinates)",
       "request": {
         "method": "POST",
@@ -75,6 +119,28 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"start\": {\n    \"lat\": 25.0478\n  },\n  \"end\": {\n    \"lng\": 121.5654\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/trip/plan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "trip", "plan"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Plan Trip - Invalid Passengers Count",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 25.0330,\n    \"lng\": 121.5654\n  },\n  \"end\": {\n    \"lat\": 25.0478,\n    \"lng\": 121.5170\n  },\n  \"passengers\": -1\n}"
         },
         "url": {
           "raw": "{{base_url}}/api/v1/trip/plan",

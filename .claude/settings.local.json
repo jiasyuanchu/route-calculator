@@ -8,7 +8,9 @@
       "Bash(git commit:*)",
       "Bash(lsof:*)",
       "Bash(kill:*)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(npm test)",
+      "Bash(npm run test:coverage:*)"
     ],
     "deny": [],
     "ask": []
